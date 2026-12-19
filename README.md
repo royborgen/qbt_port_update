@@ -3,7 +3,7 @@ This repository contains a Python script that fetches the forwarded port from Gl
 
 The script can be configured to read Gluetun's `forwarded_port` or fetch it from the Gluetun Control Server. 
 
-The script is best utilized alongside a cron job, which can be scheduled to run daily or to be executed in a docker container. This ensures that the forwarded port is updated after any Watchtower-initiated container updates, restarts, or server reboots.
+The script is best utilized alongside a cron job, which can be scheduled to run daily or to be executed in a docker container. This ensures that the forwarded port is updated after any Gluetun container updates, restarts, or server reboots.
 
 ## Backgroud
 
