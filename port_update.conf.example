@@ -8,10 +8,15 @@ container_id = qbittorrent
 [gluetun]
 gluetun_ip = 127.0.0.1
 gluetun_port = 8000
+# valid gluetun_auth options are none, basic and apikey. If not providede, basic is used by default
+gluetun_auth = basic 
 gluetun_user = some-user
 gluetun_pass = secure-password
+gluetun_apikey = super-secret-apikey
 
 [logging]
 createlogfile = yes
 logfile = qbt_port_update.log
 logtimeformat = %d-%m-%Y %H:%M:%S
+# valid loglevels are info and debug. If not provided, info is used by default
+loglevel = info
