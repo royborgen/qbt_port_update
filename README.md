@@ -96,23 +96,13 @@ The script creates by default a logfile qbt_port_update.log in the scripts direc
 
 Log sample: 
 ```
-23-11-2024 02:02:18 - INFO - qBittorrent Port Update started...
-23-11-2024 02:02:18 - INFO - Fetching forwarded port from Gluetun Control Server on IP: 127.0.0.1:8000
-23-11-2024 02:02:18 - INFO - Forwarded port is 43253
-23-11-2024 02:02:18 - INFO - Reading qBittorrent config file: /config/qBittorrent/qBittorrent.conf
-23-11-2024 02:02:18 - INFO - Session\Port=62080
-23-11-2024 02:02:18 - INFO - Forwarded port has changed! Updating qBittorrent.conf
-23-11-2024 02:02:18 - INFO - Stopping container qbittorrent
-23-11-2024 02:02:28 - INFO - Container successfully stopped!
-23-11-2024 02:02:28 - INFO - Session\Port updated with value 43253
-23-11-2024 02:02:28 - INFO - Starting container qbittorrent
-23-11-2024 02:02:29 - INFO - Container successfully started!
-23-11-2024 02:02:29 - INFO - qBittorrent Port Update completed
-23-11-2024 02:15:02 - INFO - qBittorrent Port Update started...
-23-11-2024 02:15:02 - INFO - Fetching forwarded port from Gluetun Control Server on IP: 127.0.0.1:8000
-23-11-2024 02:15:02 - INFO - Forwarded port is 43253
-23-11-2024 02:15:02 - INFO - Reading qBittorrent config file: /config/qBittorrent/qBittorrent.conf
-23-11-2024 02:15:02 - INFO - Session\Port=43253
-23-11-2024 02:15:02 - INFO - Forwarded port is unchanged! No changes made to qBittorrent.conf
-23-11-2024 02:15:02 - INFO - qBittorrent Port Update completed
+27-12-2026 17:37:40 - INFO - qBittorrent Port Update started...
+27-12-2026 17:37:40 - INFO - Forwarded port has changed from 61456 to 54567
+27-12-2026 17:37:40 - INFO - Stopping container qbittorrent
+27-12-2026 17:37:46 - INFO - Updated qBittorrent.conf with new port
+27-12-2026 17:37:46 - INFO - Starting container qbittorrent
+27-12-2026 17:37:46 - INFO - qBittorrent Port Update completed
+27-12-2026 17:45:20 - INFO - qBittorrent Port Update started...
+27-12-2026 17:45:20 - INFO - Forwarded port is unchanged! No changes made to qBittorrent.conf
+27-12-2026 17:45:20 - INFO - qBittorrent Port Update completed
 ```
