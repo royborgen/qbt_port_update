@@ -23,9 +23,6 @@ Most VPN providers do not allow setting a static forwarded port, causing the for
 
 ## Configuration
 See `port_update.conf.example` for configuration options. alternativly you can set the needed configuration parameters as environment variables.
-The file `setenvs.sh` contains all needed variables. Modify it as needed and execute the script by running 
-`. ./setenvs.sh`. The leading dot (.) ensures that the script is sourced into the current shell session, making 
-the environment available for the python script. 
 
 
 ## Usage 
@@ -57,10 +54,13 @@ CREATE_LOG_FILE=yes/no
 CRON_SCHEDULE=*/15 * * * *  
 GLUETUN_IP=127.0.0.1
 GLUETUN_PORT=8000
+GLUETUN_AUTH=basic
 GLUETUN_USER=username
 GLUETUN_PASS=password
+GLUETUN_APIKEY=super-secret-apikey
 LOGFILE=/config/qbt_port_update.log
-LOGTIMEFORMAT=%d-%m-%Y %H:%M:%S 
+LOGTIMEFORMAT=%d-%m-%Y %H:%M:%S
+LOGLEVEL=info
 PATH_GLUETUN=/config/gluetun/forwarded_port
 PATH_QBITTORRENT=/config/qBittorrent/qBittorrent.conf
 PUID=1000
@@ -73,9 +73,12 @@ QBT_CONTAINER_ID=qbittorrent
 - `CRON_SCHEDULE` require the use of correctly formated cron job. If not set the script will execute by default every 15th minute. 
 - `GLUETUN_IP` Required from Gluetun 4.0.0. Needs to contain Gluetun server IP.  
 - `GLUETUN_PORT` is requered from Gluetun v.4.0.0. Need to contain the Gluetun Control Server listening port. `Default port is 8000`. 
+- `GLUETUN_AUTH` is used to set authentication method towards the Gluetun Control Server. Supported values are `none`, `basic` and `apikey`. If not set, default value is basic. 
 - `GLUETUN_USER` Username for the Gluetun Control Server API. Required from Gluetun 3.40.0.   
 - `GLUETUN_PASS` Password for the Gluetun Control Server API. Required from Gluetun 3.40.0.   
+- `GLUETUN_APIKEY` Contains the API-key used to authenticate with the Gluetun Control Server if `GLUETUN_AUTH` is set to `apikey`
 - `LOGTIMEFORMAT` controls the time format of the logfile. This can be adjusted to your liking. 
+- `LOGLEVEL` is used to set the wanted log level. Supported values are `info` and `debug`. Defaults to `info`if not provided. 
 - `CONTAINER_ID` Container name or ID of the qBittorrent container you are running. This is needed so that we can restart the container.
 - `TZ` allows you to set the time zone displayed in the log. For a complete overview of timezones, see the section `TZ identifiers` on [list of tz database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) available on Wikipedia.
 - `PUID` and `PGID` allow you to control which user and group that owns the config folder and the `qbt_port_update.log` file. If not provided, the id of the user running the container is used. Changing this is useful when running containers with different users on the system to avoid conflicting ownership. If you want to assign ownership to a specific non-root user (e.g., `1000`), you can provide the respective PUID and PGID values.
