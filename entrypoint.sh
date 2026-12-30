@@ -25,8 +25,8 @@ cron
 echo "-----------------------------------------------------------------------------------------------------"
 /usr/bin/python3 /usr/local/bin/qbt_port_update.py -v
 
-# Display environment variables (hide passwords)
-(cat /etc/environment | grep -v PASS; grep "PASS" /etc/environment | sed 's/\([A-Z_]*_\(PASS\|API[^=]*\)=\)[^ ]*/\1**************/' | sort
+# Display environment variables (hide passwords and API keys)
+sed 's/\([A-Z_]*_\(PASS\|API[^=]*\)=\)[^ ]*/\1**************/' /etc/environment | sort
 
 echo "-----------------------------------------------------------------------------------------------------"
 
